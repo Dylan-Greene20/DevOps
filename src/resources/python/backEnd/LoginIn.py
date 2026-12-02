@@ -14,7 +14,7 @@ from frontEnd.MainPage import createMainPage
 
 usernameWarning = None
 passwordWarning = None
-
+# submits user inputs and displays warnings if fails to logi in
 def submit(username, password, root):
     global usernameWarning, passwordWarning
 
@@ -40,7 +40,7 @@ def submit(username, password, root):
 
 
 
-
+# removes warnings 
 def removeWarnings(inputEntered):
     if inputEntered == 0:
         if usernameWarning is not None and usernameWarning.winfo_manager():

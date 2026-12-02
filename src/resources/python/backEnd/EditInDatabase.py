@@ -10,13 +10,14 @@ from pathlib import Path
 import sqlite3
 import hashlib
 
+# database path
 DB_PATH = (
     Path(__file__).resolve().parents[2]
     / "databases"
     / "mockDatabase.db"
 )
 
-
+# creates new show and adds show to database
 def createShow(root, name, seasons, channel, creator, rating, userId):
     from frontEnd.MainPage import createMainPage
     conn = sqlite3.connect(DB_PATH)
@@ -67,6 +68,7 @@ def editShow(showID, name, seasons, channel, creator, rating):
     print(f"Show with ID '{showID}' updated successfully to name '{name}', {seasons} seasons, channel '{channel}', creator '{creator}', and rating {rating}.")
     createMainPage(root, userId)  # Call createMainPage after creating the show
 
+# deletes show from database
 def deleteShow(root,showID, userId):
     from frontEnd.MainPage import createMainPage
     conn = sqlite3.connect(DB_PATH)
