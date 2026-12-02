@@ -9,6 +9,7 @@ Copyright (c) 2026 Dylan Greene
 import tkinter as tk
 from backEnd.EditInDatabase import createShow
 from backEnd.Cancel import cancel
+# displays create show page screen
 def createShowPage(root, userID):
     for widget in root.winfo_children():
         widget.destroy()

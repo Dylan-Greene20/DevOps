@@ -11,6 +11,7 @@ from backEnd.EditInDatabase import editShow
 from backEnd.GetFromDatabase import getShowDetails
 from backEnd.Cancel import cancel
 
+# displays edit show page screen
 def editShowPage(root, showID, userId):
     for widget in root.winfo_children():
         widget.destroy()

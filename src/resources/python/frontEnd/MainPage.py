@@ -12,6 +12,7 @@ from frontEnd.CreateShowPage import createShowPage
 from frontEnd.EditShowPage import editShowPage
 from backEnd.GetFromDatabase import getShowsForUser
 
+# displays main page screen
 def createMainPage(root, userID):
     for widget in root.winfo_children():
         widget.destroy()
