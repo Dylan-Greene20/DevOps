@@ -20,3 +20,15 @@ For an individual piece to be declared done it must meet the requirements of the
 # Branching
 For each new feature a new branch should be created from a Dev branch.
 No pushing straight onto the main branch
+
+# Unit Tests
+Implemented unit tests for the function CreateShow testing for various test scenarios 
+Implemented security unit test for the getUserId to ensure that system doensnt break if a user doesnt exist is inputted
+A test sweet class was implented allowing all of these tests to be run at the same time even when created in different files
+
+# Auto Document
+Auto create documentation for back end files using pydoc which used the command python -m pydoc -w backEnd.'filename' to create the documentation for each file that this command was run with creating documentation for all the backend files
+
+# Logging
+
+# Linters
