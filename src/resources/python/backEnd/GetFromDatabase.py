@@ -17,7 +17,8 @@ DB_PATH = (
     / "databases"
     / "mockDatabase.db"
 )
-
+import logging
+log = logging.getLogger(__name__)
 # users the username and password to sign user in
 def singIn(username, password):
         # Find the user by username

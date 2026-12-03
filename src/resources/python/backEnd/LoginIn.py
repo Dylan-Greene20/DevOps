@@ -9,7 +9,8 @@ Copyright (c) 2026 Dylan Greene
 import tkinter as tk
 from backEnd.GetFromDatabase import singIn, getUserId
 from frontEnd.MainPage import createMainPage
-
+import logging
+log = logging.getLogger(__name__)
 
 
 usernameWarning = None

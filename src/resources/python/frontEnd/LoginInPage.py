@@ -5,7 +5,9 @@ Author: Dylan Greene
 Created: 14/10/2026
 Copyright (c) 2026 Dylan Greene
 '''
+import logger
 
+logging.basicConfig(level=logging.INFO)
 import tkinter as tk
 from backEnd.LoginIn import *
 root = tk.Tk()

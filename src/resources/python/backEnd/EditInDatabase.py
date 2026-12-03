@@ -9,7 +9,8 @@ Copyright (c) 2026 Dylan Greene
 from pathlib import Path
 import sqlite3
 import hashlib
-
+import logging
+log = logging.getLogger(__name__)
 # database path
 DB_PATH = (
     Path(__file__).resolve().parents[2]
