@@ -21,7 +21,8 @@ jobs:
       - name: Test Python
         working-directory: src/test/python
         run: |
-         python -m unittest testSuite
+          python -m unittest discover -s src/test/python -p "test*.py" -v
+
 
       - name: Publish Test reports
         uses: dorny/test-reporter@v3.3.1
