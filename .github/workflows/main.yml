@@ -17,7 +17,7 @@ jobs:
 
       - name: Run Python
         run: |
-          python -m src/resources/python/frontEnd/LoginInPage
+          python src/resources/python/frontEnd/LoginInPage
 
   test:
     name: Test Python
