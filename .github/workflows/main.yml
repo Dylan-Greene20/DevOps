@@ -24,11 +24,11 @@ jobs:
           sudo apt-get install -y python3-tk
 
       - name: Run Python
-
+        working-directory: src/resources/python
+        env:
+         PYTHONPATH: .
         run: |
-          python --version
-          ls -la src/resources/python/frontEnd
-          python src/resources/python/frontEnd/LoginInPage.py
+         python frontEnd/LoginInPage.py
   test:
     name: Test Python
     runs-on: ubuntu-latest
