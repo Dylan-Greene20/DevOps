@@ -1,5 +1,5 @@
 
-name: Python Build and Run
+name: Python Run and Test
 
 on:
   push:
@@ -9,24 +9,32 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
-    name: Build and Run Python
+  run:
+    name: Run Python
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Check Python syntax
-        run: |
-          python -m compileall src/resources/python
 
       - name: Run Python
         working-directory: src/resources/python
         run: |
           python -m unittest discover
+
+  test:
+    name: Test Python
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Test Python
+        working-directory: src/test/python
+       run: |
+        python -m unittest testSuite
+
+      - name: Publish Test reports
+        uses: dorny/test-reporter@v3.3.1
+        if: success() || failure()
+        with:
+          name: Python tests
+          path: src/resources/python/test_results.xml
+          reporter: java-junit
