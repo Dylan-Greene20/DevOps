@@ -8,32 +8,15 @@ on:
     branches: [main]
   workflow_dispatch:
 
-jobs:
-
-  run:
-    
-    name: Run Python
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-      - name: Install tkinter
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y python3-tk
-
-      - name: Run Python
-        working-directory: src/resources/python
-        env:
-         PYTHONPATH: .
-        run: |
-         python frontEnd/LoginInPage.py
+jobs:    
+   
   test:
     name: Test Python
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
       - name: Test Python
         working-directory: src/test/python
