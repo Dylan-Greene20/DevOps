@@ -11,16 +11,7 @@ on:
 jobs:
 
   run:
-    - name: Find project files
-      run: |
-       echo "Repository root:"
-        pwd
-
-        echo "All directories:"
-        find . -type d
     
-        echo "All Python files:"
-        find . -type f -iname "*.py"
     
     name: Run Python
     runs-on: ubuntu-latest
