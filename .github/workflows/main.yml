@@ -18,7 +18,7 @@ jobs:
       - name: Run Python
         working-directory: src/resources/python
         run: |
-          python -m unittest discover
+          python -m FrontEnd/LoginInPage.py
 
   test:
     name: Test Python
