@@ -10,6 +10,7 @@ import tkinter as tk
 from backEnd.EditInDatabase import deleteShow
 from backEnd.GetFromDatabase import getShowDetails
 from backEnd.Cancel import cancel
+# displays delete show page screen
 def deleteShowPage(root, showID, userId):
     for widget in root.winfo_children():
         widget.destroy()

@@ -11,17 +11,20 @@ from pathlib import Path
 import sqlite3
 import hashlib
 
+# database path
 DB_PATH = (
     Path(__file__).resolve().parents[2]
     / "databases"
     / "mockDatabase.db"
 )
 
+# users the username and password to sign user in
 def singIn(username, password):
         # Find the user by username
     
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
+    # gets password of username
     cursor.execute(
         "SELECT password FROM users WHERE username = ?",
             (username,)
@@ -38,11 +41,13 @@ def singIn(username, password):
         password.encode()
     ).hexdigest()
 
+    # checks if the password inputed is same as username password
     if hashedPassword == result[0]:
         return True
     else:
         return False
 
+# gets the id of the user
 def getUserId(username):
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
@@ -58,6 +63,7 @@ def getUserId(username):
 
     return result[0]
 
+# gets the deteails of the choosen show
 def getShowDetails(id):
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
@@ -81,6 +87,7 @@ def getShowDetails(id):
         "rating": result[6]
     }
 
+# gets all shows that a user has inputted
 def getShowsForUser(user_id):
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()

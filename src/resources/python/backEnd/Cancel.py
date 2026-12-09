@@ -5,7 +5,7 @@ Author: Dylan Greene
 Created: 16/10/2026
 Copyright (c) 2026 Dylan Greene
 '''
-
+# cancels function and returns to main page
 def cancel(root, userID):
     from frontEnd.MainPage import createMainPage
 

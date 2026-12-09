@@ -10,19 +10,21 @@ from pathlib import Path
 import sqlite3
 import hashlib
 
+# database path
 DB_PATH = (
     Path(__file__).resolve().parents[2]
     / "databases"
     / "mockDatabase.db"
 )
 
-
+# creates new show and adds show to database
 def createShow(root, name, seasons, channel, creator, rating, userId):
     from frontEnd.MainPage import createMainPage
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
-    
-    cursor.execute(
+
+    try:
+        cursor.execute(
             """
             INSERT INTO shows
                 (user_id, name, seasons, channel, creator, rating)
@@ -31,18 +33,23 @@ def createShow(root, name, seasons, channel, creator, rating, userId):
             (userId, name, seasons, channel, creator, rating)
         )
 
-    conn.commit()
-    conn.close()
+        conn.commit()
 
+        print(
+            f"Show '{name}' created successfully with {seasons} seasons, "
+            f"channel '{channel}', creator '{creator}', and rating {rating}."
+        )
 
-    print(f"Show '{name}' created successfully with {seasons} seasons, channel '{channel}', creator '{creator}', and rating {rating}.")
+        return True
 
-    createMainPage(root, userId)  # Call createMainPage after creating the show
+    except sqlite3.Error as e:
+        print(f"Error creating show: {e}")
+        conn.rollback()
+        return False
 
-
-def editShow(root, showID, name, seasons, channel, creator, rating, userId):
-    from frontEnd.MainPage import createMainPage
-
+    finally:
+        conn.close()
+def editShow(showID, name, seasons, channel, creator, rating):
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     
@@ -61,6 +68,7 @@ def editShow(root, showID, name, seasons, channel, creator, rating, userId):
     print(f"Show with ID '{showID}' updated successfully to name '{name}', {seasons} seasons, channel '{channel}', creator '{creator}', and rating {rating}.")
     createMainPage(root, userId)  # Call createMainPage after creating the show
 
+# deletes show from database
 def deleteShow(root,showID, userId):
     from frontEnd.MainPage import createMainPage
     conn = sqlite3.connect(DB_PATH)
