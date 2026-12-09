@@ -16,9 +16,8 @@ jobs:
     steps:
 
       - name: Run Python
-        working-directory: src/resources/python
         run: |
-          python -m FrontEnd/LoginInPage.py
+          python -m src/resources/python/FrontEnd/LoginInPage.py
 
   test:
     name: Test Python
