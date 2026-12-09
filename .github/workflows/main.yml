@@ -24,11 +24,26 @@ jobs:
         run: |
           python src/test/python/DatabaseTestSuite.py
 
+  lint:
+    name: Python Lint
+    runs-on: ubuntu-latest
 
-      - name: Publish Test reports
-        uses: dorny/test-reporter@v3.3.1
-        if: success() || failure()
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          name: Python tests
-          path: src/resources/python/test_results.xml
-          reporter: java-junit
+          python-version: '3.14'
+
+      - name: Install Flake8
+        run: pip install flake8
+
+      - name: Run Flake8
+        run: |
+          flake8 src/resources/python src/test/python --count --show-source --statistics
+  
+
+
+    
