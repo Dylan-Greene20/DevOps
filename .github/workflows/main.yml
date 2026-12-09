@@ -1,5 +1,5 @@
 
-name: Python Run and Test
+name: Python Test and Lint
 
 on:
   push:
